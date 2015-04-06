@@ -112,9 +112,12 @@ setTimeout(worker, 0);
 Программист доволен собой и хочет обособить функционал для выполнения уже более общей задачи. 
 
 ```javascript
-function nestedFor(xMin, xMax, xStep, 
+// *** вынесли в функцию
+function brokenFor(xMin, xMax, xStep, // *** можно задавать все значения (вместо хардкода)
                    yMin, yMax, yStep, 
-                   operation, doneCallback, batchMs){
+                   operation,         // *** сама операция также передается в виде ссылки на функцию
+                   doneCallback,      // *** окончание операции "зовет" колбэк
+                   batchMs){
 
 	var x = xMin, y = yMin, 
 	interval = setInternal(function(){
@@ -157,7 +160,7 @@ function splitTask(state, canDoNext, doIncrement, bodyFn,
 }
 ```
 
-Прошлая задача с использованием этого общего решения, splitTask, выглядит так:
+Уже знакомая задача, использующая этого общего решения, `splitTask()`, выглядит так:
 
 ```javascript
 splitTask({
