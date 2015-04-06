@@ -154,7 +154,7 @@ function splitTask(state, canDoNext, doIncrement, bodyFn,
 				clearInterval(interval);
 				if (doneCallback) doneCallback(state);
 				return;
-                        }
+			}
 		} while ((new Date() - timestamp) < (batchMs || 100));
 	}, 0);
 }
