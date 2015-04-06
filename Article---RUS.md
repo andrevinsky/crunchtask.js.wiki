@@ -151,8 +151,8 @@ function splitTask(state, canDoNext, doIncrement, bodyFn,
 				bodyFn(state);
 				doIncrement(state);
 			} else {
-                                clearInterval(interval);
-                                if (doneCallback) doneCallback(state);
+				clearInterval(interval);
+				if (doneCallback) doneCallback(state);
 				return;
                         }
 		} while ((new Date() - timestamp) < (batchMs || 100));
