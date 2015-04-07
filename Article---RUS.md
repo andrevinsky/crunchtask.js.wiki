@@ -125,17 +125,17 @@ function nestedFor(xMin, xMax, xStep, // *** значения можно пер�
 ```javascript
 // *** функция splitTask принимает..
 function splitTask(state,       // *** объект-состояние цикла, со всеми нужными данными
-                   canDoNext,   // *** функция с логикой проверки условий цикла
-                   doIncrement, // *** ф-ция с логикой изменения переменыых цикла
+                   conditionFn, // *** функция с логикой проверки условий цикла
+                   updateFn,    // *** ф-ция с логикой изменения переменыых цикла
                    bodyFn,      // *** ф-ция с логикой тела цикла
                    doneCallback, batchMs) {
 	var interval = setInternal(function(){
 		var timestamp = new Date();
 		do {
-			if (canDoNext(state)) { // после проверки условий..
-				bodyFn(state);  // мы либо выполняем тело цикла и
-				doIncrement(state);  // изменяем переменные цикла
-			} else {                // либо прерываем исполнение
+			if (conditionFn(state)) { // после проверки условий..
+				bodyFn(state);    // мы либо выполняем тело цикла и
+				updateFn(state);  // изменяем переменные цикла
+			} else {                  // либо прерываем исполнение
 				clearInterval(interval);
 				if (doneCallback) doneCallback(state);
 				return;
